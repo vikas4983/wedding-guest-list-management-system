@@ -48,13 +48,19 @@ class EventController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['user_id'] = Auth::id();
+
         try {
             $event =  Event::create($validatedData);
+
             if ($request->ajax() || $request->wantsJson()) {
                 return api_created($event, 'Event added successfully');
             }
-            return redirect()->back()->with('success', 'Event add successfully');
+           
+            return redirect()
+                ->route('events.create')
+                ->with('success', 'Event add successfully');
         } catch (\Throwable $th) {
+
             Log::error('Failed event:' . $th->getMessage());
             if ($request->ajax() || $request->wantsJson()) {
                 return api_error('Something went wrong');

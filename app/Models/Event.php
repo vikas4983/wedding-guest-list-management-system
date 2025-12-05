@@ -9,10 +9,11 @@ class Event extends Model
 {
     protected $fillable = ['user_id', 'name', 'is_active'];
 
-    protected function name(): Attribute
+    public function name(): Attribute
     {
         return Attribute::make(
             get: fn($value) => ucfirst($value),
+            set: fn($value) => strtolower($value)
         );
     }
 
@@ -21,7 +22,8 @@ class Event extends Model
         return $query->where('is_active', 1);
     }
 
-    public function card(){
-        return $this->hasOne(Card::class,'event_id', 'id');
+    public function card()
+    {
+        return $this->hasOne(Card::class, 'event_id', 'id');
     }
 }

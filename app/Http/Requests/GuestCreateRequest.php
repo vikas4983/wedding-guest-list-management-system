@@ -27,7 +27,6 @@ class GuestCreateRequest extends FormRequest
         return [
             'name' =>  ['required', 'string', 'max:30'],
             'event_ids' =>  ['required', 'array'],
-            //'event_ids.*' =>  array_merge(['string', (collect($eventIds)->contains(0) ? [] : ['exists:events,id'])]),
             'event_ids.*' =>  ['string', (in_array('0', $eventIds) ? [] : 'exists:events,id')],
             'email' => ['required', 'email', 'max:50', Rule::unique('guests')->ignore($guestId)],
             'phone' => ['required', 'digits:10']

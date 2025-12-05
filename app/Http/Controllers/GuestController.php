@@ -55,7 +55,7 @@ class GuestController extends Controller
         DB::beginTransaction();
         try {
             $validatedData['user_id'] = Auth::user()->id;
-
+            
             $guests =  Guest::create(Arr::only($validatedData, ['user_id', 'name', 'email', 'phone']));
             if (in_array('0', $validatedData['event_ids'])) {
                 $guests->events()->sync(Event::pluck('id')->toArray());
@@ -72,7 +72,7 @@ class GuestController extends Controller
                     'message' => 'Invitation send successfully',
                 ]);
             }
-            return redirect()->back()->with('success', 'Invitation sent successfully');
+            return redirect()->route('guests.create')->with('success', 'Invitation sent successfully');
         } catch (\Throwable $th) {
             DB::rollBack();
             Log::info('Invitation failed' . $th->getMessage());

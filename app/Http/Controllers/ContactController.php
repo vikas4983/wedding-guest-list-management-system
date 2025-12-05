@@ -105,6 +105,15 @@ class ContactController extends Controller
         }
     }
 
+    public function save(Request $request)
+    {
+        if (Contact::where('phone', $request->phone)->exists()) {
+            return redirect()->back()->with('error', 'Dublicate data not allowed');
+        }
+        Contact::create($request->all());
+        return redirect()->route('contacts.index')->with('success', 'Contact created successfully');
+    }
+
     /**
      * Display the specified resource.
      */

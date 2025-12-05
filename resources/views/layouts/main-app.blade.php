@@ -294,7 +294,8 @@
                                 <button class="dropdown-toggle nav-link" data-toggle="dropdown">
                                     <img src="{{ asset('assets/theme/images/default_image.png') }}"
                                         class="user-image rounded-circle" alt="User Image" />
-                                    <span class="d-none d-lg-inline-block">{{ ucfirst(Auth::user()->name ?? '') }}</span>
+                                    <span
+                                        class="d-none d-lg-inline-block">{{ ucfirst(Auth::user()->name ?? '') }}</span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-right">
 
@@ -339,7 +340,7 @@
         </div>
     </div>
 
-   
+
     <script src="{{ asset('assets/theme/plugins/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/theme/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/theme/plugins/simplebar/simplebar.min.js') }}"></script>

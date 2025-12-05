@@ -19,14 +19,14 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->runningInConsole() || $this->app->environment('testing')) {
+            return;
+        }
+
         Paginator::useBootstrapFive();
-        // Count
         $modelCount = app(CountService::class)->getCount();
-        View::share('count', $modelCount);
-        // Event
+        View::share('count', $modelCount ?? '');
         $data = app(StaticDataService::class)->getData();
         View::share('data', $data);
-        // Dashboard
-        
     }
 }
