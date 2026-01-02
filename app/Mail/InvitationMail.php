@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Event;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -9,6 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Log;
 
 class InvitationMail extends Mailable
 {
@@ -19,12 +21,16 @@ class InvitationMail extends Mailable
      */
     public $guest;
     public $card;
+    public $blade;
+    public $event;
 
-    public function __construct($guest, $card)
+    public function __construct($guest, $card, $blade, $event)
     {
 
         $this->guest = $guest;
         $this->card = $card;
+        $this->blade = $blade;
+        $this->event = $event;
     }
 
     /**
@@ -47,9 +53,12 @@ class InvitationMail extends Mailable
             ['card' => $this->card, 'guest' => $this->guest]
         );
         return new Content(
-            view: 'emails.event-invitation',
+            view: $this->blade,
             with: [
-                'body' => $body,
+                'body' => $body ?: '',
+                'event' => $this->event,
+                'card'  => $this->card,
+                'guest'  => $this->card,
             ]
         );
     }

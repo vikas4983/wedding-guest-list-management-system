@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Card extends Model
 {
     protected $fillable = [
+        'groom_name',
+        'bride_name',
         'event_id',
         'title',
         'image',

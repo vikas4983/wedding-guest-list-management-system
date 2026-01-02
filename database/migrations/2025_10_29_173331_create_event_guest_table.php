@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('event_guest', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('guest_id');
-            $table->unsignedBigInteger('event_id');
-             $table->timestamps();
+            $table->unsignedBigInteger('guest_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('event_id')->constrained()->cascadeOnDelete();
+            $table->timestamps();
             $table->unique(['guest_id', 'event_id']);
-           
         });
     }
 

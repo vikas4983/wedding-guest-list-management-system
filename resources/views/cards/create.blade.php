@@ -26,9 +26,34 @@
                         @csrf
                         <div class="row">
                             <div class="form-group col-lg-3 mt-5">
+                                <label for="title" class="font-weight-medium">{{ __('labels.card_title_name') }}</label>
+                                <input type="text" class="form-control @error('title') is-invalid @enderror"
+                                    name="groom_name" id="title"
+                                    placeholder="{{ __('labels.card_title_name_placeholder') }}" value="{{ old('title') }}"
+                                    required>
+                                @error('title')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="form-group col-lg-3 mt-5">
+                                <label for="title" class="font-weight-medium">{{ __('labels.card_title_name') }}</label>
+                                <input type="text" class="form-control @error('title') is-invalid @enderror"
+                                    name="bride_name" id="title"
+                                    placeholder="{{ __('labels.card_title_name_placeholder') }}" value="{{ old('title') }}"
+                                    required>
+                                @error('title')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="form-group col-lg-3 mt-5">
                                 <label for="event_id" class="font-weight-medium">{{ __('labels.card_name') }}</label>
                                 <select class="form-control @error('event_id') is-invalid @enderror" name="event_id"
                                     id="event_id">
+                                    <option value="">Select Event</option>
                                     @foreach ($data['events'] as $event)
                                         <option value="{{ $event->id }}"
                                             {{ old('event_id') == $event->id ? 'selected' : '' }}>
@@ -73,9 +98,6 @@
                                     </div>
                                 @enderror
                             </div>
-                        </div>
-
-                        <div class="row">
                             <div class="form-group col-lg-3 mt-5">
                                 <label for="title" class="font-weight-medium">{{ __('labels.card_title_name') }}</label>
                                 <input type="text" class="form-control @error('title') is-invalid @enderror"
@@ -124,9 +146,6 @@
                                     </div>
                                 @enderror
                             </div>
-                        </div>
-
-                        <div class="row">
                             <div class="form-group col-lg-3 mt-5">
                                 <label for="theme_color"
                                     class="font-weight-medium">{{ __('labels.card_theme_color') }}</label>
@@ -141,7 +160,8 @@
                                 @enderror
                             </div>
                             <div class="form-group col-lg-3 mt-5">
-                                <label for="rsvp_link" class="font-weight-medium">{{ __('labels.card_rsvp_link') }}</label>
+                                <label for="rsvp_link"
+                                    class="font-weight-medium">{{ __('labels.card_rsvp_link') }}</label>
                                 <input type="text" class="form-control @error('title') is-invalid @enderror"
                                     name="rsvp_link" id="rsvp_link"
                                     placeholder="{{ __('labels.card_rsvp_link_placeholder') }}"
@@ -152,7 +172,23 @@
                                     </div>
                                 @enderror
                             </div>
-                            <div class="form-group col-lg-6  mt-5">
+
+                        </div>
+
+
+                        <div class="row">
+                            <div class="form-group col-lg-8 mt-5">
+                                <label for="html" class="font-weight-medium">{{ __('labels.card_html') }}</label>
+
+                                <textarea name="html" class="form-control" id="html" cols="5" rows="5"
+                                    value="{{ old('html') }}" required>{{ __('labels.card_html_placeholder') }}</textarea>
+                                @error('html')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="form-group col-lg-4  mt-5">
                                 <div class="form-group  d-flex justify-content-between align-items-right">
                                     <label for="is_active"
                                         class="font-weight-medium mb-5">{{ __('labels.status') }}</label>
@@ -173,19 +209,6 @@
                                         </div>
                                     @enderror
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-lg-12 mt-5">
-                                <label for="html" class="font-weight-medium">{{ __('labels.card_html') }}</label>
-
-                                <textarea name="html" class="form-control" id="html" cols="5" rows="5"
-                                    value="{{ old('html') }}" required>{{ __('labels.card_html_placeholder') }}</textarea>
-                                @error('html')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
                             </div>
                         </div>
                         <div class="row mt-5">

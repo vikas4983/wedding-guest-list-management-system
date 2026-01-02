@@ -77,11 +77,11 @@
                 </div>
             @endforeach
         @else
-            <h1 class="text-danger text-center">No data found</h1>
-
+            <div class="col-12 text-center">
+                <h1 class="text-danger">No card found</h1>
+            </div>
         @endif
     </div>
-
     <div class="d-flex justify-content-center mt-5">
         {{ $cards->links() }}
     </div>

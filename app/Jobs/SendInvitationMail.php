@@ -27,7 +27,6 @@ class SendInvitationMail implements ShouldQueue
         $this->selectedIds = $selectedIds;
     }
 
-
     /**
      * Execute the job.
      */
@@ -46,14 +45,22 @@ class SendInvitationMail implements ShouldQueue
             return;
         }
         try {
+            $eventBladeMap = [
+                'Haldi'   => 'emails.haldi',
+                'Mandap'  => 'emails.mandap',
+                'Lagun'   => 'emails.lagun',
+                'Barat'   => 'emails.barat',
+                'Reception'   => 'emails.reception',
+            ];
             $activeEventNames  = Event::active()->pluck('name')->toArray() ?? [];
             if (!empty($guest->events)) {
                 foreach ($guest->events as  $event) {
                     if (in_array($event->name, $activeEventNames)) {
                         $card = $event->card;
-                        $this->invitationService->sendInvitation($guest, $card);
+                        $blade = $eventBladeMap[$event->name];
+                        $this->invitationService->sendInvitation($guest, $card, $blade, $event);
                     }
-                    $this->updateStatus($guest);
+                    //  $this->updateStatus($guest);
                 }
             }
             $eventIds = collect($eventIds)->flatten()->toArray();
@@ -61,9 +68,10 @@ class SendInvitationMail implements ShouldQueue
                 foreach ($eventIds as  $eventId) {
                     if ($event = Event::with('card')->find($eventId)) {
                         $card = $event->card;
-                        $this->invitationService->sendInvitation($guest, $card);
+                         $blade = $eventBladeMap[$event->name];
+                        $this->invitationService->sendInvitation($guest, $card, $blade, $event);
                     }
-                    $this->updateStatus($guest);
+                    //$this->updateStatus($guest);
                 }
             }
         } catch (\Throwable $th) {

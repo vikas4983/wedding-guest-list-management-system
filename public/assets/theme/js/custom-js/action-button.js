@@ -219,12 +219,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function submitForm(formData, ids) {
+    function submitForm(formData, guest_ids) {
         invitationBtn.disabled = true;
         const action = formData.getAttribute("action");
         const method = formData.getAttribute("method");
-
-        // console.log(action, method, ids);
         fetch(action, {
             method: method,
             headers: {
@@ -234,7 +232,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ).content,
                 Accept: "application/json",
             },
-            body: JSON.stringify({ ids: ids }),
+            body: JSON.stringify({ guest_ids: guest_ids }),
         })
             .then((response) => {
                 if (!response.ok) throw new Error("Something went wrong!");
@@ -278,6 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!selectedValue.length > 0) {
                 alert("Select atleat one checkbox");
             }
+
             submitForm(this, selectedValue);
             selectedValue = [];
         });

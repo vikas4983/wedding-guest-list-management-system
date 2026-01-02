@@ -2,18 +2,19 @@
 
 namespace App\Models;
 
-use Attribute;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
     protected $fillable = ['user_id', 'name', 'is_active'];
 
-    public function name(): Attribute
+    protected function name(): Attribute
     {
         return Attribute::make(
             get: fn($value) => ucfirst($value),
-            set: fn($value) => strtolower($value)
+            set: fn($value) => ucfirst($value),
         );
     }
 

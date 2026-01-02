@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('cards', function (Blueprint $table) {
             $table->id();
             $table->foreignId('event_id')->unique()->constrained()->onDelete('cascade');
+            $table->string('groom_name');
+            $table->string('bride_name');
             $table->string('title');
             $table->string('image')->nullable();
             $table->date('date');

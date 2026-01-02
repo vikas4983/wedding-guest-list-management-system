@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\SendInvitationMail;
+use App\Models\Card;
 use App\Models\Contact;
 use App\Models\Event;
 use App\Models\Guest;
@@ -16,8 +17,8 @@ class InvitationController extends Controller
 {
     public function invitation(Request $request)
     {
-        $guestIds = $request->input('ids', []);
         $contactIds = $request->input('ids', []);
+        $guestIds = $request->input('guest_ids', []);
         $eventIds = $request->input('event_ids', []);
         $contactIds = collect($contactIds)
             ->flatten()
@@ -27,12 +28,13 @@ class InvitationController extends Controller
             ->toArray();
         try {
             $guests = Guest::whereIn('id', $guestIds)->get();
+            $contacts = Contact::whereIn('id', $contactIds)->get() ?? [];
+
             if ($guests->isNotEmpty()) {
                 foreach ($guests as  $guest) {
                     dispatch(new SendInvitationMail($guest));
                 }
             }
-            $contacts = Contact::whereIn('id', $contactIds)->get() ?? [];
             if ($contacts->isNotEmpty()) {
                 $selectedIds = [];
                 if (isset($eventIds) && $eventIds[0] != '0') {
@@ -81,5 +83,36 @@ class InvitationController extends Controller
         $data = $this->staticDataService->getData();
 
         return view('invitations.index', compact('data', 'dataList',  'url'));
+    }
+
+    public function lagun(Request $request,)
+    {
+        $card = $this->card($request->cardId);
+        return view('invitations.lagun', compact('card'));
+    }
+    public function mandap(Request $request,)
+    {
+        $card = $this->card($request->cardId);
+        return view('invitations.mandap', compact('card'));
+    }
+    public function haldi(Request $request,)
+    {
+        $card = $this->card($request->cardId);
+        return view('invitations.haldi', compact('card'));
+    }
+    public function barat(Request $request,)
+    {
+        $card = $this->card($request->cardId);
+        return view('invitations.barat', compact('card'));
+    }
+    public function reception(Request $request,)
+    {
+        $card = $this->card($request->cardId);
+        return view('invitations.reception', compact('card'));
+    }
+
+    public function card($cardId)
+    {
+        return Card::findOrFail($cardId);
     }
 }

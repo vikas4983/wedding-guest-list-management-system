@@ -37,6 +37,7 @@ class CardController extends Controller
      */
     public function create(StaticDataService $staticDataService)
     {
+
         $data = $this->staticDataService->getData();
         return view('cards.create', compact('data'));
     }
