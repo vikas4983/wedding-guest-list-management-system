@@ -5,7 +5,7 @@ return [
     'status' => 'Status',
 
     // Guest
-    'guest_title' => 'Gaust',
+    'guest_title' => 'Add Gaust',
     'guest_name' => 'Guest Name',
     'guest_name_placeholder' => 'Enter Guest Name',
     'guest_email' => 'Guest Email',

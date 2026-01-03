@@ -4,7 +4,7 @@
     <div class="row">
         <!-- Frist box -->
         <div class="col-xl-3 col-md-6">
-            <a href="{{ route('guests.index') }}">
+            <a href="{{ route('weddings.index') }}">
                 <div class="card card-default bg-secondary">
                     <div class="d-flex p-5">
                         <div class="icon-md bg-white rounded-circle mr-3">
@@ -20,7 +20,7 @@
         </div>
         <!-- Second box -->
         <div class="col-xl-3 col-md-6">
-            <a href="{{ route('invited') }}">
+            <a href="{{ route('invited.guests') }}">
                 <div class="card card-default bg-success">
                     <div class="d-flex p-5">
                         <div class="icon-md bg-white rounded-circle mr-3">
@@ -35,21 +35,7 @@
             </a>
         </div>
         <!-- Third box -->
-        <div class="col-xl-3 col-md-6">
-            <a href="{{ route('events.index') }}">
-                <div class="card card-default bg-primary">
-                    <div class="d-flex p-5">
-                        <div class="icon-md bg-white rounded-circle mr-3">
-                            <i class="mdi mdi-palette text-primary"></i>
-                        </div>
-                        <div class="text-left">
-                            <span class="h2 d-block text-white">{{ $count['events'] ?? '' }}</span>
-                            <p class="text-white">Events</p>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
+        
         <!-- Fourth box -->
 
     </div>

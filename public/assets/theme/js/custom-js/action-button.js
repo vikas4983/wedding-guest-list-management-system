@@ -7,6 +7,7 @@ function confirmDelete() {
 }
 
 function sendAjax(button) {
+    
     const form = button.closest("form");
     const row = button.closest("tr") || button.closest(".card-item");
     button.disabled = true;

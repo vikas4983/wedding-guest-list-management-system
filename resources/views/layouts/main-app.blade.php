@@ -96,173 +96,27 @@
                             Weeding
                         </li>
                         <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#category" aria-expanded="false" aria-controls="category">
+                            <a class="sidenav-item-link" href="{{route('weddings.index')}}" 
+                               >
                                 <i class="mdi mdi-account-group-outline"></i>
                                 <span class="nav-text">Guest <h5 class="badge badge-primary badge-pill">
-                                        {{ $count['guests'] ?? '' }}
+                                        {{ $count['guests'] ?? '0' }}
                                     </h5>
                                 </span> <b class="caret"></b>
                             </a>
-                            <ul class="collapse" id="category" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('guests.index') }}">
-                                            <span class="nav-text">List</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('guests.create') }}">
-                                            <span class="nav-text">Create</span>
-
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
+                          
                         </li>
+                      
                         <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#brand" aria-expanded="false" aria-controls="brand">
-                                <i class="mdi mdi-animation"></i>
-                                <span class="nav-text">Event <h5 class="badge badge-primary badge-pill">
-                                        {{ $count['events'] ?? '' }}
-
-                                    </h5></span> <b class="caret"></b>
-                            </a>
-                            <ul class="collapse" id="brand" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('events.index') }}">
-                                            <span class="nav-text">List</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('events.create') }}">
-                                            <span class="nav-text">Create</span>
-
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                        <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#card" aria-expanded="false" aria-controls="card">
-                                <i class="mdi mdi-credit-card-plus"></i>
-                                <span class="nav-text">Card <h5 class="badge badge-primary badge-pill">
-                                        {{ $count['cards'] ?? '' }}
-
-                                    </h5></span> <b class="caret"></b>
-                            </a>
-                            <ul class="collapse" id="card" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('cards.index') }}">
-                                            <span class="nav-text">List</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('cards.create') }}">
-                                            <span class="nav-text">Create</span>
-
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                        <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#contact" aria-expanded="false" aria-controls="contact">
-                                <i class="mdi mdi-contact-mail"></i>
-                                <span class="nav-text">Contact <h5 class="badge badge-primary badge-pill">
-                                        {{ $count['contacts'] ?? '' }}
-
-                                    </h5></span> <b class="caret"></b>
-                            </a>
-                            <ul class="collapse" id="contact" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('contacts.index') }}">
-                                            <span class="nav-text">List</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('contacts.create') }}">
-                                            <span class="nav-text">Upload File</span>
-
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li>
-                        <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#product" aria-expanded="false" aria-controls="product">
+                            <a class="sidenav-item-link" href="{{route('invited.guests')}}" 
+                                 aria-expanded="false" aria-controls="product">
                                 <i class="mdi mdi-email-check"></i>
                                 <span class="nav-text">Invited <h5 class="badge badge-primary badge-pill">
-                                        {{ $count['invited'] ?? '' }}
+                                        {{ $count['invited'] ?? '0' }}
 
                                     </h5></span> <b class="caret"></b>
                             </a>
-                            <ul class="collapse" id="product" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="{{ route('invited') }}">
-                                            <span class="nav-text">Sent</span>
-
-                                        </a>
-                                    </li>
-                                    {{-- <li>
-                                        <a class="sidenav-item-link" href="#">
-                                            <span class="nav-text">Send</span>
-
-                                        </a>
-                                    </li> --}}
-                                </div>
-                            </ul>
-                        </li>
-                        {{-- <li class="has-sub">
-                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                                data-target="#supplier" aria-expanded="false" aria-controls="supplier">
-                                <i class="mdi mdi-package-variant"></i>
-                                <span class="nav-text">Filter <h5 class="badge badge-primary badge-pill">
-
-                                    </h5></span> <b class="caret"></b>
-                            </a>
-                            <ul class="collapse" id="supplier" data-parent="#sidebar-menu">
-                                <div class="sub-menu">
-                                    <li>
-                                        <a class="sidenav-item-link" href="#">
-                                            <span class="nav-text">User 1</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="#">
-                                            <span class="nav-text">User 2</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="#">
-                                            <span class="nav-text">By Event</span>
-
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="sidenav-item-link" href="#">
-                                            <span class="nav-text">Budget </span>
-
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>
-                        </li> --}}
-
+                       </li>
                     </ul>
 
                 </div>

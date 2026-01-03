@@ -6,6 +6,7 @@ use App\Models\Card;
 use App\Models\Contact;
 use App\Models\Event;
 use App\Models\Guest;
+use App\Models\Wedding;
 use Illuminate\Support\Facades\Cache;
 
 class CountService
@@ -13,15 +14,12 @@ class CountService
     public function getCount()
     {
 
-        return Cache::remember('count', 60, function () {
+        return Cache::remember('count', 1, function () {
             return [
-                'guests' => Guest::count(),
-                'events' => Event::where('is_active', 1)->count(),
-                'cards' => Card::where('is_active', 1)->count(),
-                'contacts' => Contact::count(),
-                'total_guests' => Contact::count() + Guest::count(),
-                'invited' => Guest::whereStatus(1)->count()
-                    + Contact::whereStatus(1)->count(),
+                'guests' => Wedding::where('is_sent', 0)->count(),
+                'invited' => Wedding::where('is_sent', 1)->count(),
+                'total_guests' =>Wedding::count(),
+                
             ];
         });
     }

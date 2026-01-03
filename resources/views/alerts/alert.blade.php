@@ -27,7 +27,7 @@
                 alerts.forEach(alert => {
                     alert.remove();
                 });
-            }, 2000);
+            }, 5000);
         }
     });
 </script>

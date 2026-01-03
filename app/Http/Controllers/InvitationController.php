@@ -115,4 +115,6 @@ class InvitationController extends Controller
     {
         return Card::findOrFail($cardId);
     }
+
+    
 }

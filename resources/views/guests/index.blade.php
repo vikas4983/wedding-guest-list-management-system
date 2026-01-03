@@ -5,9 +5,9 @@
     @include('alerts.alert')
     <div class="d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center">
-            <a href="{{ route('guests.create') }}" class="btn btn-info" id="uploadBtn">
+            {{-- <a href="{{ route('guests.create') }}" class="btn btn-info" id="uploadBtn">
                 Guest
-            </a>
+            </a> --}}
             <form id="sendInvitation" style="margin-left: 10px; display:none" action="{{ route('send.invitation') }}"
                 method="post">
                 @csrf
@@ -27,7 +27,7 @@
             </form>
         </div>
     </div>
-    <table class="table" id="productsTable" style="width:100%">
+    <table class="table"  style="width:100%">
         <thead>
             <tr>
                 <th>#</th>

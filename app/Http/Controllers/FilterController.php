@@ -21,22 +21,16 @@ class FilterController extends Controller
     {
 
         $keyword = trim($request->input('keyword', ''));
-        $url = trim($request->input('url', ''));
+
         if ($keyword === '') {
             return redirect()->back()->with('error', 'Please enter a keyword');
         }
-        $guests = $this->filterService->filter($keyword, $url);
-        if ($url === 'guests') {
-            return view('guests.index', compact('guests'))->with('success', 'you have found record');
+        $query = $this->filterService->filter($keyword);
+        $guests = $query->paginate();
+        if ($guests->isNotEmpty()) {
+            return view('weddings.index', compact('guests'))->with('success', 'Record has been found ');
+        } else {
+            return redirect()->back()->with('error', 'Record not found');
         }
-        if ($url === 'contacts') {
-            $contacts =  $guests;
-            return view('contacts.index', compact('contacts'))->with('success', 'you have found record');
-        }
-        // if ($url === 'invited') {
-        //     $contacts =  $guests;
-        //     $dataList = '';
-        //     return view('invitations.index', compact('contacts', 'dataList'))->with('success', 'you have found record');
-        // }
     }
 }
